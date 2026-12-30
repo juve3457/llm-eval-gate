@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: LLMEvalGate
+  datasource:
+    url: jdbc:postgresql://localhost:5437/llm_eval_gate
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  eval:
+    min-faithfulness: 0.85
+    min-fact-recall: 0.80
+    max-hallucination-rate: 0.15
